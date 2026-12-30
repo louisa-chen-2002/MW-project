@@ -1,5 +1,4 @@
 ######## DDM Analysis ########
-setwd("/Users/siyuchen/Desktop/UW/CCDL/Louisa-MindWanderingProject/MW_project_2.0/MW_project_code/data/ddm_parameters/") 
 ################ Data ################
 before <- read.csv("sart_param_before_summary.csv")
 after <- read.csv("sart_param_after_summary.csv") 
@@ -52,9 +51,6 @@ mw_ddm_p2$task      <- as.factor(mw_ddm_p2$task)
 mw_ddm_p2$subject   <- as.factor(mw_ddm_p2$subject)
 mw_ddm_p2$condition <- as.factor(mw_ddm_p2$condition)
 mw_ddm_p2$state     <- as.factor(mw_ddm_p2$state)
-
-
-View(mw_ddm_p1)
 
 ############## Before Intervention ANOVA ################
 # filter condition = before

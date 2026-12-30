@@ -1,8 +1,7 @@
 ######## Task Performance Analyses ########
 
 ################ Data ################
-project_dir <- "/Users/siyuchen/Desktop/UW/CCDL/Louisa-MindWanderingProject/MW_project_2.0/MW_project_code"
-
+project_dir <- # directory
 MW_all <- read.csv(file = file.path(project_dir, "data", "MW_all.csv"),
                    header = TRUE)
 MW <- read.csv(file = file.path(project_dir, "data", "MW.csv"),
@@ -29,8 +28,6 @@ View(MW_all)
 # filter before intervention 
 MW_before <- MW_all %>%
   dplyr::filter(intervention == "before")
-# ANOVA to compare if there is a task different
-
 
 ######### Model #########
 

@@ -2,10 +2,12 @@
 
 ################ Data ################
 MW <- read.csv(file = "MW.csv", header = TRUE)
-
+View(MW)
 ############## Packages ################
 library(lme4)
+library(lmerTest)
 library(dplyr)
+library(parameters)
 
 ############## Analyses ################
 

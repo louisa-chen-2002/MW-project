@@ -1,13 +1,13 @@
 ####### MW Frequency Analysis #######
 
 ################ Data ################
-MW <- read.csv(file = "/Users/siyuchen/Desktop/UW/CCDL/Louisa-MindWanderingProject/MW_project_2.0/MW_project_code/data/MW.csv", header = TRUE)
-View(MW)
+MW <- read.csv(file = "MW.csv", header = TRUE)
 
 ############## Packages ################
 library(lme4)
 library(dplyr)
 library(ggplot2)
+library(emmeans)
 
 ############## Analyses ################
 # calculate MW proportion
@@ -20,6 +20,8 @@ MW_prop <- MW %>%
     n_unique = n_distinct(MW_label),
     .groups = "drop"
   )
+View(MW_prop)
+
 
 MW_prop <- MW_prop %>%
   mutate(
@@ -55,7 +57,14 @@ mf_model <- glmer(
 )
 summary(mf_model)
 
-library(emmeans)
+# standardize beta value 
+std_mf_model <- parameters::standardize_parameters(
+  mf_model,
+  method = "basic",
+  ci = 0.95
+)
+
+print(std_mf_model, digits = 3)
 
 mw_emm <- emmeans(
   mf_model,
